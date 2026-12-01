@@ -1,0 +1,36 @@
+[project]
+name = "forecast-prep"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "dhsanchez", email = "dherrsan26@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "darts>=0.48.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.3.5",
+    "pandas>=2.3.3",
+    "pandera[pandas]>=0.36.0",
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
+    "skforecast>=0.27.0",
+    "statsforecast>=2.1.1",
+    "statsmodels>=0.15.0",
+]
+
+[project.scripts]
+forecast-prep = "forecast_prep:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
