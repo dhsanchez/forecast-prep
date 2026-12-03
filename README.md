@@ -15,28 +15,35 @@ A finance-style forecasting pipeline: hierarchical monthly sales (M5, state x de
 **Findings:**(WIP)
 * Bullets with what I learned
 
-##Why this setup
+## Why this setup
 State x dpartment monthly series mimic an FP&A forecast (division country x franchise x month):
 ~63 observations per series, strong seasonality, calendar effects, a hierarchy that must add up
 
 ## Pipeline(WIP)
 
 ```mermaid
-flowcahrt LR
-A[Raw M5 daily] --> B[Aggregate + drop partial months] --> C[pandera validation]
-C --> d[Features] --> E[rolling-origin backtest] --> F[metrics + report]
+flowchart LR
+    A["Raw M5 daily"] --> V1{{"pandera: raw schema"}}
+    V1 --> B["Aggregate to monthly<br/>drop partial months"]
+    B --> V2{{"pandera: monthly schema"}}
+    V2 --> BT
+    subgraph BT["Rolling-origin backtest (per fold)"]
+        S["Split train / test"] --> D["Features<br/>(fit on train only)"]
+        D --> M["Fit + forecast"]
+    end
+    BT --> F["Metrics + report"]
 ```
 
-#Avaluation methodolog (WIP)
+# Evaluation methodology (WIP)
 Rolling origin, horizon matching the business use, no leakage, why WAPE/MASE/bias.
 
-##Design decisions (WIP)
+## Design decisions (WIP)
 Short list + link to docs/decisions.md (e.g. why partial months are dropped).
 
-##Data quality checks (WIP)
+## Data quality checks (WIP)
 What the schema enforces and why
 
-##In order to reproduce
+## In order to reproduce
 ```bash
 uv sync
 # download M5 from Kaggle into data/raw/ (not redistributed)
