@@ -13,3 +13,5 @@ wheels/
 kaggle.json
 access_token
 
+#DATA
+data/
